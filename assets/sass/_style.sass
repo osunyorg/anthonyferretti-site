@@ -115,7 +115,6 @@ header#document-header
     .menu .nav-level-1
       > li > a
         position: relative
-        color: $color-text
         display: inline-block
         transition: color $menu-link-duration
         &.active::before,
@@ -140,8 +139,6 @@ header#document-header
   @include media-breakpoint-down(desktop)
     &:not(.has-menu-opened header#document-header)
       border-bottom: $border
-    .menu-secondary .nav-level-1 > li:first-child
-      border-top: $border
     .menu .nav-level-1
       > li > a
         transition: color $menu-link-duration
@@ -176,7 +173,6 @@ header#document-header
     @include media-breakpoint-up(desktop)
       padding-top: $spacing-4
       border-top: $border
-      position: absolute
       z-index: 9
       animation: none
       box-shadow: 0 0 0 100vmax $body-overlay-color
@@ -268,7 +264,6 @@ footer#document-footer .logo .logo-text, header#document-header .logo .logo-text
 .breadcrumb-container
   &::after
     content: ''
-    display: block
     position: absolute
     left: 0
     right: 0
@@ -327,7 +322,6 @@ main :is(.posts, .projects) li article [class$="-categories"] a
     margin-top: 0 !important
   @include media-breakpoint-down(md)
     margin-top: 0 !important
-    padding-bottom: 0
     border-bottom: 0
     &::after
       content: ""
@@ -433,8 +427,6 @@ main :is(.posts, .projects) li article [class$="-categories"] a
         top: 100%
         left: 0
         right: 0
-        margin-top: 0
-        box-shadow: none
         border-top-color: transparent
 
 // hero
