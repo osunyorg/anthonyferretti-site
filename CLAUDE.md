@@ -7,8 +7,10 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 - Site statique **Hugo extended** généré par **Osuny** (CMS de noesya). Le contenu est saisi dans l'admin Osuny puis synchronisé dans `content/fr/` (commits « Sync from osuny »).
 - Thème Osuny en **sous-module git** : `themes/osuny` (https://github.com/osunyorg/theme.git), déclaré aussi en dépendance npm (`package.json`).
 - Déploiement : `.github/workflows/deuxfleurs.yml`, à chaque push sur `main` → `yarn osuny build` (Hugo 0.169.0) → hébergement Deuxfleurs. **Aucune préproduction.**
-- `netlify.toml` (Hugo 0.142) est présent mais semble hérité du modèle : non utilisé par le workflow actuel (incertain).
-- Fichiers générés par Osuny, à ne pas modifier à la main (en-tête « DO NOT EDIT ») : `config/_default/languages.yaml`, `config/{development,production,staging}/config.yaml`, `static/robots.txt`.
+- `netlify.toml` (Hugo 0.142) : fichier du modèle Osuny (commit initial « Osuny », dernière modification par l'équipe Osuny en janvier 2025). Aucun élément du dépôt ne l'utilise : le workflow déploie sur Deuxfleurs. Le conserver tel quel.
+- À ne jamais modifier à la main :
+  - `content/fr/` : toute correction de contenu passe par l'admin Osuny ;
+  - fichiers générés par Osuny (en-tête « DO NOT EDIT ») : `config/_default/languages.yaml`, `config/{development,production,staging}/config.yaml`, `static/robots.txt`.
 - Fichier de config éditable : `config/_default/config.yaml` (valeurs par défaut disponibles dans `themes/osuny/hugo.yaml`).
 
 ## Règles de travail (imposées)
@@ -20,11 +22,13 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
   2. configuration (`config/_default/config.yaml`) ;
   3. surcharge CSS dans `assets/sass/_style.sass` ;
   4. partiel Hugo dans `layouts/` en dernier recours.
-- Pas de JavaScript. Toute dépendance doit être justifiée, avec une alternative sans dépendance.
+- Ne pas ajouter de JavaScript ni de dépendance sans justification et sans proposer une variante sans ajout.
+- Si un lien Figma est fourni, lire les valeurs via le MCP Figma et les traduire en Sass Osuny, avec les variables existantes, jamais en React ni en Tailwind.
 - Ne jamais supposer qu'une option ou variable Osuny existe : la vérifier dans le thème.
 - Charte, identité visuelle et typographie (Lexend) sont arrêtées : ne pas proposer d'alternative.
 - Méthode : diagnostic sans rien modifier → proposition → attendre l'accord → une seule modification à la fois, en indiquant ce qu'elle fait, le fichier et la ligne, comment vérifier et comment revenir en arrière.
-- Tester sur une copie (scratchpad) avant d'appliquer, puis vérifier que le fichier du dépôt contient bien la modification : l'éditeur de l'utilisateur a déjà écrasé des modifications non commitées.
+- Partiels, configuration et mises à jour du thème : tester sur une copie (scratchpad) avant d'appliquer. Pour le Sass, `hugo server` suffit.
+- Après chaque modification, vérifier que le fichier du dépôt la contient bien : l'éditeur de l'utilisateur a déjà écrasé des modifications non commitées.
 - **Jamais de commit, pull ni push** : proposer seulement un message de commit. L'utilisateur commite lui-même.
 - Ne pas rédiger de message à noesya sans demande explicite.
 
@@ -56,9 +60,14 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 | `commons/single/pagefind.html` | Titre de résultat de recherche sans le sous-titre |
 | `organizations/single.html`, `organizations/single/hero.html` | Logo déplacé dans le hero ; conteneur de présentation rendu seulement s'il a du contenu |
 | `header/header/menu.html` | Corrige l'appel `HasI18n` (contexte `.` manquant dans le thème) |
-| `categories/section.html` | Version modifiée de la section catégories (raison exacte non documentée, à vérifier) |
+| `categories/section.html` | Voir ci-dessous |
 
-`layouts/partials/categories/` ne contient qu'un `.DS_Store` : vestige de l'ancien nom de dossier, sans effet.
+`categories/section.html` a été créé en mai 2025 par l'équipe Osuny (commits « fix », « back to default outside posts »). La raison est donnée par les commentaires du fichier :
+- catégories d'activités (`posts_categories`) : afficher la liste paginée de toutes les activités de la catégorie, au lieu des sous-catégories ;
+- catégories de projets (`projects_categories`) : ne pas afficher la liste des sous-catégories ;
+- autres taxonomies : comportement du thème.
+
+Autre écart, sans raison documentée : le thème a ajouté ensuite (juin 2025, #1080) la condition `IsFirstPage` autour des contenus de la catégorie. La surcharge, antérieure, ne l'a pas : ces contenus s'affichent sur chaque page de la pagination. Aucune décision n'est documentée à ce sujet.
 
 ## Commandes locales
 
@@ -66,16 +75,15 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 - `yarn osuny dev` : vide `public/`, build, index Pagefind, puis `hugo server --minify`.
 - `yarn osuny build` : build de production (`hugo --minify` + Pagefind), comme la CI.
 - `yarn osuny update-theme` : met à jour le sous-module du thème.
-- Hugo est installé via mise (`hugo-extended`). La version locale (0.166) est inférieure au minimum déclaré par le thème (0.169) : avertissement « not compatible » au build, sans blocage constaté. À mettre à jour si un problème survient.
+- Hugo extended 0.169.0, installé via mise et fixé globalement (`mise use -g hugo-extended@0.169.0`), comme dans la CI. Si la CI change de version (`hugo-version` dans `.github/workflows/deuxfleurs.yml`), aligner la version locale.
 - Vérifications : l'utilisateur teste surtout dans **Firefox sur Mac Retina** ; contrôler aussi Safari. Certains bugs Firefox n'apparaissent qu'avec le rendu WebRender réel (pas en capture headless).
-- Pour tester sans toucher au dépôt : copier le dépôt (rsync, en liant `node_modules`) et builder avec `hugo -d <dossier>`, puis comparer avec `diff` ou `cmp`.
+- Pour tester sans toucher au dépôt (partiels, configuration, thème) : copier le dépôt (rsync, en liant `node_modules`) et builder avec `hugo -d <dossier>`, puis comparer avec `diff` ou `cmp`.
 
 ## Exigences RGAA et RGESN
 
 - Citer le critère RGAA ou RGESN concerné par chaque modification. Ne dégrader aucun critère existant.
 - Distinguer ce qui réduit le poids transféré (RGESN) de ce qui améliore seulement la lisibilité.
 - Exemples appliqués : hiérarchie des titres conservée quand seul l'aspect change (RGAA 9.1) ; animations sous `prefers-reduced-motion: no-preference` ; pas de JavaScript ajouté ; pas de pages de redirection inutiles.
-- À faire dans l'admin Osuny : les pages `/accessibilite/` (déclaration d'accessibilité) et `/politique-de-confidentialite/` sont quasiment vides.
 
 ## Décisions prises et pièges rencontrés
 
