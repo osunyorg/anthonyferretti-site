@@ -8,6 +8,10 @@ cascade:
     build:
       render: never
       list: never
+  - target:
+      path: "{/files,/files/**,/typography,/error,/pages,/administrators,/locations,/researchers,/teachers,/volumes,/*_categories}"
+    sitemap:
+      disable: true
 params:
   search:
     active: true
@@ -32,6 +36,7 @@ params:
     position: after-hero # hero-start | hero-end | after-hero | after-hero-title | none
   share_links:
     enabled: false
+    
   # SECTIONS
   files:
     sitemap:
