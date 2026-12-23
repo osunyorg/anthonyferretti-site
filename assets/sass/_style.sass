@@ -1244,11 +1244,9 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
 
 .block-pages .top a,
 .block-posts .top a,
+.block-projects .top .block-title a,
 .categories--grid article:not(:has(.more)) [class$="-title"] a,
 .taxonomies-list .dropdown .taxonomy-categories > ul li a
-  @include arrow-nowrap
-
-.block-projects .top .block-title a
   @include arrow-nowrap
 
 $grid-title-link: 'ul[class*="--grid"]:not(.organizations) > li > article:not(:has(.more)) [class$="-title"] a'
