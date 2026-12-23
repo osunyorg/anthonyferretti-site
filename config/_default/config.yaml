@@ -45,36 +45,16 @@ params:
     head:
       title: page # tab title = home page title
   organizations:
-    index:
-      taxonomies:
-        display: true
-        layout: dropdown # dropdown | inline
-        show_name: true
     single:
       backlinks: true
-  persons:
-    index:
-      layout: grid # grid | list
-      taxonomies:
-        display: true
-        layout: dropdown # dropdown | inline
-        show_name: true
-    single:
-      backlinks: true #activé mais author désactivé en attendant MAJ Osuny pour avoir les auteurs dans les projets
-      taxonomies:
-        position: content # content | hero | none
   posts:
-    default_image: false
     date_format: "02/01/2006"
-    index:
-      layout: list # grid | list
     single:
       meta:
         options:
           updated_at: false
   projects:
     default_image: true
-    date_format: "2006"
     index:
       layout: list # alternate | grid | large | lists
       options:
