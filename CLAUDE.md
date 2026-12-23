@@ -59,7 +59,6 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 | `commons/summary/helpers/GetTruncated.html` | Retire les liens des résumés (cartes entièrement cliquables) |
 | `commons/single/pagefind.html` | Titre de résultat de recherche sans le sous-titre |
 | `organizations/single.html`, `organizations/single/hero.html` | Logo déplacé dans le hero ; conteneur de présentation rendu seulement s'il a du contenu |
-| `header/header/menu.html` | Corrige l'appel `HasI18n` (contexte `.` manquant dans le thème) |
 | `categories/section.html` | Voir ci-dessous |
 
 `categories/section.html` a été créé en mai 2025 par l'équipe Osuny (commits « fix », « back to default outside posts »). La raison est donnée par les commentaires du fichier :
