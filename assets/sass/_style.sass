@@ -543,7 +543,8 @@ main :is(.posts, .projects) li article [class$="-categories"] a
 // toc
 
 html
-  scroll-behavior: smooth
+  @media (prefers-reduced-motion: no-preference)
+    scroll-behavior: smooth
 
 .toc-container
   @include media-breakpoint-up(desktop)
