@@ -621,10 +621,6 @@ html
   @include media-breakpoint-down(desktop)
     border-bottom: $border
     padding-bottom: $spacing-2
-    margin-bottom: 0
-  & .post-infos a,
-  & .project-infos a
-    color: $color-text
 
 .projects__page:not(.full-width) .project-sidebar .project-infos,
 .posts__page:not(.full-width) .post-sidebar .post-infos
@@ -636,8 +632,6 @@ html
     flex-wrap: wrap
     flex-direction: row !important
     gap: $spacing-2
-    & li + li
-      margin-top: 0
 
 // organization
 
@@ -661,7 +655,6 @@ html
 
 .organizations.with-summaries .organization .organization-content
   .organization-title
-    font-weight: 500
     line-height: $meta-line-height
   .organization-summary
     margin-top: $spacing-1
