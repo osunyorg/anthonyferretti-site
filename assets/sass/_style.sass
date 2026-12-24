@@ -961,12 +961,16 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
 
 // person
 
+.block-persons .persons .person .person-name
+  @include h6
+  text-transform: none
+
 .persons--list .person.with-avatar
   @include media-breakpoint-up(desktop)
     align-items: flex-start
     .description
-      font-size: var(--body-size)
-      line-height: var(--body-line-height)
+      font-size: var(--h6-size)
+      line-height: var(--h6-line-height)
       margin-top: calc((#{space(10)} - 1lh) / 2)
 
 // timeline
