@@ -66,7 +66,7 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 - catégories de projets (`projects_categories`) : ne pas afficher la liste des sous-catégories ;
 - autres taxonomies : comportement du thème.
 
-Autre écart, sans raison documentée : le thème a ajouté ensuite (juin 2025, #1080) la condition `IsFirstPage` autour des contenus de la catégorie. La surcharge, antérieure, ne l'a pas : ces contenus s'affichent sur chaque page de la pagination. Aucune décision n'est documentée à ce sujet.
+Contenus de la catégorie : affichés seulement sur la première page de la pagination. Ne pas reprendre la condition `IsFirstPage` du thème pour les activités : elle initialise la pagination sans `uniq` et crée des articles en double.
 
 ## Commandes locales
 
