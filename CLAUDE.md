@@ -93,6 +93,7 @@ Contenus de la catégorie : affichés seulement sur la première page de la pagi
 - `sitemap.xml` est produit par le modèle intégré d'Hugo, pas par le thème. Les pages techniques et les fichiers en sont exclus par cascade `sitemap.disable` (`config.yaml`). Les chemins de `target.path` sont ceux du contenu (`/files`), pas les URL (`/fichiers/`). `/*_categories` sans `/**` cible seulement les pages racines.
 - `files.sitemap.ignore: true` ne concerne que la page HTML « Plan du site », pas `sitemap.xml`.
 - « En savoir plus » des blocs larges : forcé par le thème (`with_more: true`), aucun paramètre ne le désactive. Il est masqué en CSS.
+- Projets masqués des listes (ex. RHU Talent) : cascade `build.list: never` dans `config.yaml`, avec le chemin du contenu (`/projects/2025/rhu-talent`), pas l'URL. La page reste générée, liée depuis le CV et les organisations, et trouvable dans la recherche. Elle disparaît de `/projets/`, des catégories, du RSS, du plan du site, de `sitemap.xml` et de la navigation précédent / suivant. Pour en masquer d'autres, ajouter leur chemin dans les mêmes accolades. Si l'année ou le slug change dans Osuny, mettre à jour le chemin, sinon le projet réapparaît sans erreur.
 - Search Console : propriété de domaine, donc soumettre le sitemap avec l'URL complète `https://www.anthonyferretti.fr/sitemap.xml`.
 - Les pages de personnes sont désactivées, mais les **blocs Personnes** sont utilisés (sections « Équipe ») : ne pas retirer leurs styles. Dans ces blocs, ne pas activer le lien vers la personne : il serait vide (RGAA 6.1).
 - Si les pages de personnes sont réactivées, remettre `persons.single.backlinks: true` dans `config.yaml` (`false` par défaut dans le thème).
@@ -107,6 +108,7 @@ Contenus de la catégorie : affichés seulement sur la première page de la pagi
 - Titres d'organisations : la mise à jour du thème du 15/12/2026 (#1612) les a passés en `h4`. Ils sont ramenés en `h6`. Attention, `h6` est en capitales par défaut dans le thème : il faut ajouter `text-transform: none`.
 - Avant d'utiliser un mixin de titre, vérifier ses valeurs par défaut (casse, interlettrage) dans `themes/osuny/assets/sass/_theme/design-system/typography.sass`.
 - Filtres masqués sur `/activites/` et `/projets/` : ciblés par `aria-controls="categories-<slug>"`, jamais par `nth-child`. Un nouveau filtre s'affiche par défaut ; si un slug change dans Osuny, mettre à jour le sélecteur.
+- Filtre « État » de `/projets/` : masqué seulement s'il n'a qu'un choix (`:not(:has(li + li))`). Il réapparaît seul dès qu'un deuxième état existe : ne pas simplifier ce sélecteur.
 - Hero sur mobile : l'image reste avant le texte (décision). L'écart avec l'ordre de tabulation est connu et accepté (RGAA 12.8).
 - Survol : pas d'effet sur un élément non cliquable. Les portraits des blocs Personnes sont en noir et blanc et ne reprennent leurs couleurs au survol que si le nom est un lien.
 - Résumés : garder `:focus-within`, qui évite de couper un lien atteint au clavier si un résumé en contient de nouveau.
