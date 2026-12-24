@@ -960,8 +960,6 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
         margin-top: 0
         + a
           margin-top: $spacing-3
-      * + .actions
-        margin-top: $spacing-3
 
 main .blocks .block:first-child:is(#{$backgrounded_blocks})
   margin-top: $block-space-y-desktop
@@ -1025,10 +1023,6 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
       padding-left: $spacing-3
       &::before
         left: 0
-  blockquote p
-    @include media-breakpoint-up(desktop)
-      font-size: $block-testimonials-xl-font-size
-      line-height: $block-testimonials-xl-line-height
   blockquote.is-long p
     font-size: $h5-size
     line-height: $block-testimonials-xl-line-height-long-text
