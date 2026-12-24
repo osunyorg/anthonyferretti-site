@@ -10,10 +10,17 @@
       "block_wrapped" true
     ) }}
 
-  {{ partial "contents/list.html" (dict
-    "context" .
-    "contents" .Params.contents
-  )}}
+  {{/* Show contents on the first page only. Paginate with uniq before reading the page number, or posts are listed twice */}}
+  {{ $is_first_page := true }}
+  {{ if eq .Type "posts_categories" }}
+    {{ $is_first_page = eq (.Paginate ( .Pages | uniq )).PageNumber 1 }}
+  {{ end }}
+  {{ if $is_first_page }}
+    {{ partial "contents/list.html" (dict
+      "context" .
+      "contents" .Params.contents
+    ) }}
+  {{ end }}
 
   <div class="container">
     {{/*  // Pour les actualités on affiche tous les posts à l'intérieur d'une taxonomie  */}}
