@@ -1,8 +1,8 @@
 {{ partial "organizations/single/hero.html" . }}
 {{ partial "organizations/single/pagefind.html" . }}
 
-{{/* Conteneur de présentation rendu seulement s'il a du contenu.
-     Logo déplacé dans le hero : cf. override organizations/single/hero.html */}}
+{{/* Presentation container rendered only if it has content.
+     Logo moved to the hero: see override organizations/single/hero.html */}}
 {{ $presentation := printf "%s%s"
   (partial "organizations/single/summary.html" .)
   (partial "organizations/single/presentation.html" .)
@@ -10,8 +10,8 @@
 
 <div class="document-content">
 
-  {{/* Sidebar (données) avant la présentation : ordre mobile = ordre DOM.
-       Sans effet en desktop, où la sidebar est en position absolue. */}}
+  {{/* Sidebar (data) before the presentation: mobile order = DOM order.
+       No effect on desktop, where the sidebar is absolutely positioned. */}}
   {{ partial "organizations/single/sidebar.html" . }}
 
   {{ with trim $presentation " \n\t\r" }}
