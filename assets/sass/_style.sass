@@ -542,7 +542,6 @@ html
         overflow-y: visible
     .toc ol li a
       position: relative
-      display: block
       color: $color-text-alt
       text-decoration: none
       transition: color $menu-link-duration
@@ -551,7 +550,6 @@ html
         position: absolute
         top: 0
         bottom: 0
-        left: 0
         width: $border-width
         background-color: transparent
         transition: background-color $default-duration ease
@@ -571,14 +569,10 @@ html
 // notes
 
 .note
-  vertical-align: baseline
   .note__call
     @include small
-    display: block
-    text-align: center
     width: space(8)
     min-width: 0
-    height: space(8)
     padding: 0
     line-height: calc(#{space(8)} - 2 * #{$border-width})
     background: var(--color-background)
