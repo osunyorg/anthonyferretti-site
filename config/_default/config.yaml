@@ -12,6 +12,10 @@ cascade:
       path: "{/files,/files/**,/typography,/error,/pages,/administrators,/locations,/researchers,/teachers,/volumes,/*_categories}"
     sitemap:
       disable: true
+  - target:
+      path: "{/projects/2025/rhu-talent}"
+    build:
+      list: never
 params:
   search:
     active: true
