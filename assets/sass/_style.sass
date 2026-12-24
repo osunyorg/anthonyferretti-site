@@ -442,8 +442,6 @@ main :is(.posts, .projects) li article [class$="-categories"] a
       display: flex
       flex-direction: column-reverse
     .hero-text
-      @include media-breakpoint-up(desktop)
-        padding-bottom: 0
       @include media-breakpoint-down(desktop)
         margin-bottom: $spacing-4
       h1
@@ -507,7 +505,6 @@ main :is(.posts, .projects) li article [class$="-categories"] a
   a
     font-size: $body-size-desktop
     line-height: var(--meta-line-height)
-    color: $color-text
   span
     color: $color-text-alt
   a, span
