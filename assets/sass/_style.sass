@@ -685,20 +685,8 @@ html
   @include media-breakpoint-down(desktop)
     margin-top: 0
 
-// title
-
-.block.block-title,
-.block.block-title:not(:first-child)
-  margin-top: 0
-  margin-bottom: 0
-  @include in-page-with-sidebar
-    margin-top: var(--block-space-y)
-    margin-bottom: var(--block-space-y)
-
-.block-title + .block
-  margin-top: 0
-  @include in-page-with-sidebar
-    margin-top: var(--block-space-y)
+main .blocks .block:first-child:is(#{$backgrounded_blocks})
+  margin-top: $block-space-y-desktop
 
 .document-content > .section-sidebar:not(.section-sidebar--with-meta)
   @include media-breakpoint-down(desktop)
@@ -713,8 +701,20 @@ html
     @include media-breakpoint-up(desktop)
       margin-bottom: $spacing-5
 
-.block-call_to_action .top .block-title
-  margin-bottom: $spacing-4
+// title
+
+.block.block-title,
+.block.block-title:not(:first-child)
+  margin-top: 0
+  margin-bottom: 0
+  @include in-page-with-sidebar
+    margin-top: var(--block-space-y)
+    margin-bottom: var(--block-space-y)
+
+.block-title + .block
+  margin-top: 0
+  @include in-page-with-sidebar
+    margin-top: var(--block-space-y)
 
 // features
 
@@ -928,6 +928,9 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
 
 // cta
 
+.block-call_to_action .top .block-title
+  margin-bottom: $spacing-4
+
 .block-call_to_action
   --cta-color-alpha: #{alphaColor(var(--cta-color), $link-unhover-decoration-color-alpha)}
   @include media-breakpoint-up(desktop)
@@ -955,9 +958,6 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
         margin-top: 0
         + a
           margin-top: $spacing-3
-
-main .blocks .block:first-child:is(#{$backgrounded_blocks})
-  margin-top: $block-space-y-desktop
 
 // person
 
