@@ -809,9 +809,6 @@ html
 body.full-width .projects--list
   .project .project-content
     & .project-title
-      @include media-breakpoint-down(desktop)
-        font-size: $h3-size
-        line-height: $h3-line-height
       @include media-breakpoint-up(desktop)
         font-size: $h3-size-desktop
         line-height: $h3-line-height-desktop
@@ -826,8 +823,6 @@ body.full-width .projects--list
     @include media-breakpoint-up(desktop)
       flex: none
       width: $content-width
-    @include media-breakpoint-down(desktop)
-      width: auto
 
 .projects--list
   & article, .project
@@ -842,9 +837,6 @@ body.full-width .projects--list
     padding-bottom: $spacing-4
     &:not(:first-child)
       padding-top: $spacing-4
-
-.project-summary
-  margin-top: $spacing-2
 
 .project-summary .rich-text > p,
 .posts--list .post [itemprop="abstract"] p
@@ -912,8 +904,6 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
   .more
     display: none
   article:not(:has(.media > *))
-    .media
-      display: none
     [class$="-content"]
       min-width: 100%
 
