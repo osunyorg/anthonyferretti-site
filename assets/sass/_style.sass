@@ -1082,8 +1082,8 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
 
 .projects__section
   .taxonomies-list
-    .dropdown:nth-child(2), // Studio
-    .dropdown:nth-child(4)  // Lieu
+    .dropdown:has(> [aria-controls="categories-studio"]),
+    .dropdown:has(> [aria-controls="categories-lieu"])
       display: none
 
 // PAGES
