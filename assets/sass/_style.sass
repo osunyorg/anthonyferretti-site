@@ -476,18 +476,18 @@ main :is(.posts, .projects) li article [class$="-categories"] a
 // person
 
 .person,
-.persons__page
-  .hero
-    picture img
-      filter: grayscale(100%)
-      transition: filter $default-duration ease
-    &--with-image
-      @include media-breakpoint-down(desktop)
-        & > .container:where(:only-child) figure
-          margin-bottom: 0
-          margin-left: 0
+.persons__page .hero
+  picture img
+    filter: grayscale(100%)
+    transition: filter $default-duration ease
 
-.person:hover picture img,
+.persons__page .hero--with-image
+  @include media-breakpoint-down(desktop)
+    & > .container:where(:only-child) figure
+      margin-bottom: 0
+      margin-left: 0
+
+.person:has(.person-name a):hover picture img,
 .persons__page .hero picture:hover img
   filter: none
 
