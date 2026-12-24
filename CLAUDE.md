@@ -10,7 +10,7 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 - `netlify.toml` (Hugo 0.142) : fichier du modèle Osuny (commit initial « Osuny », dernière modification par l'équipe Osuny en janvier 2025). Aucun élément du dépôt ne l'utilise : le workflow déploie sur Deuxfleurs. Le conserver tel quel.
 - À ne jamais modifier à la main :
   - `content/fr/` : toute correction de contenu passe par l'admin Osuny ;
-  - fichiers générés par Osuny (en-tête « DO NOT EDIT ») : `config/_default/languages.yaml`, `config/{development,production,staging}/config.yaml`, `static/robots.txt`.
+  - fichiers générés par Osuny : `config/_default/languages.yaml`, `config/{development,production}/config.yaml`, `static/robots.txt` (en-tête « DO NOT EDIT »), et `config/staging/config.yaml` (sans en-tête).
 - Fichier de config éditable : `config/_default/config.yaml` (valeurs par défaut disponibles dans `themes/osuny/hugo.yaml`).
 
 ## Règles de travail (imposées)
@@ -45,6 +45,8 @@ Site personnel d'Anthony Ferretti, en production. Répondre en français, avec v
 - Points d'arrêt du thème : md 768, desktop 992, xl 1200.
 - `space(n)` renvoie une chaîne : écrire `calc(-1 * #{space(n)})` pour une valeur négative.
 - Dans les partiels Hugo, commentaires courts en anglais.
+- Largeurs en colonnes : utiliser `columns(n)`, jamais la formule recopiée.
+- Avant de supprimer une règle qui semble sans effet, comparer les styles calculés avec et sans elle (plusieurs largeurs ; repos, survol, ouvert). Garder les variables de `_configuration.sass` identiques au thème : elles protègent la charte de ses évolutions.
 
 ## Partiels surchargés (`layouts/_partials/`)
 
@@ -92,6 +94,9 @@ Contenus de la catégorie : affichés seulement sur la première page de la pagi
 - `files.sitemap.ignore: true` ne concerne que la page HTML « Plan du site », pas `sitemap.xml`.
 - « En savoir plus » des blocs larges : forcé par le thème (`with_more: true`), aucun paramètre ne le désactive. Il est masqué en CSS.
 - Search Console : propriété de domaine, donc soumettre le sitemap avec l'URL complète `https://www.anthonyferretti.fr/sitemap.xml`.
+- Les pages de personnes sont désactivées, mais les **blocs Personnes** sont utilisés (sections « Équipe ») : ne pas retirer leurs styles. Dans ces blocs, ne pas activer le lien vers la personne : il serait vide (RGAA 6.1).
+- Si les pages de personnes sont réactivées, remettre `persons.single.backlinks: true` dans `config.yaml` (`false` par défaut dans le thème).
+- Avertissement de build connu : `libsass` est déprécié par Hugo et sera retiré. Avant de changer de version de Hugo, vérifier que le thème compile encore.
 
 **CSS**
 - Panneaux du header et des taxonomies : Firefox n'anime pas `display` à la fermeture. L'état fermé repose donc sur `visibility`, `opacity` et `scale`, avec `@property --panel-opacity` et une animation `panel-open`.
@@ -101,6 +106,10 @@ Contenus de la catégorie : affichés seulement sur la première page de la pagi
 - Interlignes : `small` à 170 % ; sur-titres, sous-titres et métadonnées sur `$meta-line-height` (150 %).
 - Titres d'organisations : la mise à jour du thème du 15/12/2026 (#1612) les a passés en `h4`. Ils sont ramenés en `h6`. Attention, `h6` est en capitales par défaut dans le thème : il faut ajouter `text-transform: none`.
 - Avant d'utiliser un mixin de titre, vérifier ses valeurs par défaut (casse, interlettrage) dans `themes/osuny/assets/sass/_theme/design-system/typography.sass`.
+- Filtres masqués sur `/activites/` et `/projets/` : ciblés par `aria-controls="categories-<slug>"`, jamais par `nth-child`. Un nouveau filtre s'affiche par défaut ; si un slug change dans Osuny, mettre à jour le sélecteur.
+- Hero sur mobile : l'image reste avant le texte (décision). L'écart avec l'ordre de tabulation est connu et accepté (RGAA 12.8).
+- Survol : pas d'effet sur un élément non cliquable. Les portraits des blocs Personnes sont en noir et blanc et ne reprennent leurs couleurs au survol que si le nom est un lien.
+- Résumés : garder `:focus-within`, qui évite de couper un lien atteint au clavier si un résumé en contient de nouveau.
 
 ## Sécurité
 
