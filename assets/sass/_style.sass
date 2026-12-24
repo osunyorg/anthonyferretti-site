@@ -971,7 +971,15 @@ body:where(:not(.full-width, .page-curriculum-vitae)) main
     .description
       font-size: var(--h6-size)
       line-height: var(--h6-line-height)
-      margin-top: calc((#{space(10)} - 1lh) / 2)
+      margin-top: calc((#{space(11.5)} - 1lh) / 2)
+  @include in-page-with-or-without-sidebar
+    .avatar
+      width: space(11.5)
+      min-width: space(11.5)
+      margin-right: $spacing-3
+  @include in-page-without-sidebar
+    .person-name
+      padding-left: space(17.5)
 
 // timeline
 
