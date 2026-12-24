@@ -1080,10 +1080,6 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
     display: none
 
 .projects__section
-  .project-categories
-    margin-bottom: 0
-
-.projects__section
   .taxonomies-list
     .dropdown:nth-child(2), // Studio
     .dropdown:nth-child(4)  // Lieu
@@ -1103,10 +1099,8 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
   .container
     @include media-breakpoint-up(desktop)
       padding-right: 0
-      .content
-        gap: $grid-gutter-xxl
-        .hero-text
-          width: $content-width
+      .content .hero-text
+        width: $content-width
     .hero-text
       gap: 0
 
