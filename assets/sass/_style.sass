@@ -1061,18 +1061,6 @@ main .blocks .block:first-child:is(#{$backgrounded_blocks})
     + li
       padding-top: $spacing-4
 
-.posts_categories__term,
-.posts__section
-  & .posts--list
-    article
-      padding-bottom: $spacing-4
-      margin-bottom: 0
-      @include media-breakpoint-down(desktop)
-        flex-direction: column
-      &:last-child
-        padding-bottom: 0
-        border: none
-
 .posts__section
   .taxonomies-list
     .dropdown:nth-child(1), // Expérience professionnelle
